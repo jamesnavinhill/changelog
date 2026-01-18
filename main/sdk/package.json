@@ -1,0 +1,32 @@
+{
+    "name": "@changelog/sdk",
+    "version": "1.0.0",
+    "description": "TypeScript client for the Changelog API - LLM knowledge updates",
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "typecheck": "tsc --noEmit"
+    },
+    "keywords": [
+        "llm",
+        "changelog",
+        "knowledge",
+        "ai",
+        "api-client"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "typescript": "^5.7.0"
+    }
+}

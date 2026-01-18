@@ -1,0 +1,73 @@
+name: Changelog Pipeline
+
+on:
+  # Run daily at 6 AM UTC
+  schedule:
+    - cron: '0 6 * * *'
+  
+  # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: 'Output tier (tier1, tier2, full)'
+        required: false
+        default: 'tier2'
+        type: choice
+        options:
+          - tier1
+          - tier2
+          - full
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+          cache-dependency-path: main/pnpm-lock.yaml
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: main
+      
+      - name: Run changelog pipeline
+        run: pnpm pipeline
+        working-directory: main
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TIER: ${{ inputs.tier || 'tier2' }}
+      
+      - name: Commit changelog updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Add generated data files
+          git add main/data/
+          
+          # Only commit if there are changes
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            DATE=$(date +%Y-%m-%d)
+            git commit -m "📋 changelog: ${DATE}" -m "Automated daily knowledge update"
+            git push
+            echo "✓ Committed and pushed changelog for ${DATE}"
+          fi
