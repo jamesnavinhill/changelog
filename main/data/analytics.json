@@ -1,0 +1,27 @@
+{
+  "events": [
+    {
+      "id": "evt_-tVkRdZA0lBS1G2O",
+      "userId": null,
+      "endpoint": "/api/changelog",
+      "domain": null,
+      "tier": null,
+      "minQuality": null,
+      "timestamp": "2026-01-24T05:17:06.174Z",
+      "responseTimeMs": 35,
+      "statusCode": 200
+    },
+    {
+      "id": "evt_EGUIULk60BxAId6q",
+      "userId": null,
+      "endpoint": "/api/changelog",
+      "domain": null,
+      "tier": null,
+      "minQuality": null,
+      "timestamp": "2026-01-24T05:17:06.236Z",
+      "responseTimeMs": 17,
+      "statusCode": 200
+    }
+  ],
+  "lastPruned": "2026-01-24T05:17:06.175Z"
+}

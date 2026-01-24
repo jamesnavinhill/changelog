@@ -9,10 +9,12 @@ import {
     FileText,
     Settings,
     Zap,
+    ChevronLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { useSidebar } from "@/context/sidebar-context";
+import { Button } from "./ui/button";
 
 const navItems = [
     { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -24,7 +26,7 @@ const navItems = [
 
 export function Sidebar() {
     const pathname = usePathname();
-    const { isOpen } = useSidebar();
+    const { isOpen, closeSidebar } = useSidebar();
 
     return (
         <aside
@@ -39,6 +41,15 @@ export function Sidebar() {
                 <Zap className="h-5 w-5 text-accent" />
                 <span className="text-lg font-semibold tracking-tight">Changelog</span>
                 <span className="ml-auto text-xs text-muted-foreground">DX</span>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="md:hidden ml-2"
+                    onClick={closeSidebar}
+                >
+                    <ChevronLeft className="h-6 w-6" />
+                    <span className="sr-only">Close sidebar</span>
+                </Button>
             </div>
 
             {/* Navigation */}
