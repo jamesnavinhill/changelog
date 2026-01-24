@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
+import { useSidebar } from "@/context/sidebar-context";
 
 const navItems = [
     { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -23,9 +24,16 @@ const navItems = [
 
 export function Sidebar() {
     const pathname = usePathname();
+    const { isOpen } = useSidebar();
 
     return (
-        <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-border bg-sidebar">
+        <aside
+            className={cn(
+                "fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-border bg-sidebar transition-transform duration-300 ease-in-out",
+                isOpen ? "translate-x-0" : "-translate-x-full",
+                "md:translate-x-0"
+            )}
+        >
             {/* Logo */}
             <div className="flex h-16 items-center gap-2 border-b border-sidebar-border px-6">
                 <Zap className="h-5 w-5 text-accent" />
