@@ -21,6 +21,50 @@
       "timestamp": "2026-01-24T05:17:06.236Z",
       "responseTimeMs": 17,
       "statusCode": 200
+    },
+    {
+      "id": "evt_j7QQOpopQ0w0Z5uc",
+      "userId": null,
+      "endpoint": "/api/changelog",
+      "domain": null,
+      "tier": null,
+      "minQuality": null,
+      "timestamp": "2026-02-12T17:39:45.388Z",
+      "responseTimeMs": 34,
+      "statusCode": 200
+    },
+    {
+      "id": "evt_OTMX9i97Gp6Ggt_t",
+      "userId": null,
+      "endpoint": "/api/changelog",
+      "domain": null,
+      "tier": null,
+      "minQuality": null,
+      "timestamp": "2026-02-12T17:39:45.460Z",
+      "responseTimeMs": 29,
+      "statusCode": 200
+    },
+    {
+      "id": "evt_D_HB_d3QpC-qUl7t",
+      "userId": null,
+      "endpoint": "/api/changelog",
+      "domain": null,
+      "tier": null,
+      "minQuality": null,
+      "timestamp": "2026-02-13T23:54:42.930Z",
+      "responseTimeMs": 20,
+      "statusCode": 200
+    },
+    {
+      "id": "evt_RXz0uar2H7MpOvQt",
+      "userId": null,
+      "endpoint": "/api/changelog",
+      "domain": null,
+      "tier": null,
+      "minQuality": null,
+      "timestamp": "2026-02-13T23:54:42.969Z",
+      "responseTimeMs": 18,
+      "statusCode": 200
     }
   ],
   "lastPruned": "2026-01-24T05:17:06.175Z"
